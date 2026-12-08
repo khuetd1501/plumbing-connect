@@ -61,7 +61,10 @@ function fit(): void {
   const dpr = window.devicePixelRatio || 1;
   const cs = getComputedStyle(document.body);
   const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight), padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
-  const availW = (document.body.clientWidth || window.innerWidth) - (padX || 0), availH = (document.body.clientHeight || window.innerHeight) - (padY || 0);
+  // Lấy kích thước cửa sổ thật (iPhone ở chế độ toàn màn hình đôi khi báo body sai), trừ vùng tai thỏ/thanh home.
+  const vw = Math.max(window.innerWidth, document.documentElement.clientWidth, document.body.clientWidth);
+  const vh = Math.max(window.innerHeight, document.documentElement.clientHeight, document.body.clientHeight);
+  const availW = vw - (padX || 0), availH = vh - (padY || 0);
   let css = Math.min(availW / W, availH / H);
   if (css >= 2) css = Math.floor(css);
   const k = Math.max(1, Math.ceil(css * dpr));
@@ -73,6 +76,10 @@ function fit(): void {
 }
 window.addEventListener('resize', fit);
 window.addEventListener('orientationchange', () => setTimeout(fit, 200));
+window.visualViewport?.addEventListener('resize', fit);
+window.addEventListener('load', fit);
+window.addEventListener('pageshow', fit);
+for (const t of [100, 500, 1500]) setTimeout(fit, t);
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 fit();
 
