@@ -1,5 +1,5 @@
 // Lưu sẵn game để mở được khi không có mạng. Có mạng thì luôn lấy bản mới nhất.
-const CACHE = 'pc-v1';
+const CACHE = 'pc-v2';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', (e) => {
